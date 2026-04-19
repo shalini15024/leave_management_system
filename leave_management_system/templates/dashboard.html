@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 25%, #dbeafe 50%, #ecfeff 75%, #f0f9ff 100%);
+            color: #1e293b;
+            padding: 20px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar a {
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .dashboard-container{
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 1200px;
+            margin: 100px auto;
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .approved { color: green; font-weight: bold; }
+        .rejected { color: red; font-weight: bold; }
+        .pending { color: blue; font-weight: bold; }
+
+        .view-btn {
+            padding: 5px 10px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/leave">Apply Leave</a>
+    <a href="/manager">Manager</a>
+    <a href="/employees">Employees</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="dashboard-container">
+
+<h2>Employee Dashboard</h2>
+
+<table>
+<tr>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Status</th>
+    <th>Probability</th>
+    <th>AI Reason</th> <!-- 🔥 NEW COLUMN -->
+    <th>Action</th>
+</tr>
+
+{% for leave in leaves %}
+<tr>
+    <td>{{ leave.start_date }}</td>
+    <td>{{ leave.end_date }}</td>
+
+    <td class="
+    {% if leave.status == 'Approved' %}approved
+    {% elif leave.status == 'Rejected' %}rejected
+    {% else %}pending
+    {% endif %}
+    ">
+        {{ leave.status }}
+    </td>
+
+    <td>{{ leave.probability }}</td>
+
+    <!-- 🔥 AI REASON DISPLAY -->
+    <td>{{ leave.ai_reason }}</td>
+
+    <td>
+        <a href="/decision/{{ leave._id }}" class="view-btn">View</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

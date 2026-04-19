@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Leave</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            margin:0;
+            min-height:100vh;
+            padding:20px;
+            background-image: url("{{ url_for('static', filename='images/pexels-jplenio-1103970 (1).jpg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.9);
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .leave-container{
+            background:rgba(255,255,255,0.1);
+            padding:30px;
+            border-radius:20px;
+            width:100%;
+            max-width:480px;
+            margin-top:80px;
+            backdrop-filter: blur(20px);
+        }
+
+        h2{
+            text-align:center;
+            color:white;
+        }
+
+        label{
+            color:white;
+            font-size:14px;
+        }
+
+        input, select, textarea{
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            margin-top:5px;
+        }
+
+        button{
+            margin-top:15px;
+            padding:12px;
+            width:100%;
+            background:#667eea;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        /* 🔥 RESULT BOX */
+        .result-box {
+            margin-top:20px;
+            padding:15px;
+            background: rgba(255,255,255,0.9);
+            border-radius:10px;
+            color:#2c3e50;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/manager">Manager</a>
+        <a href="/employees">Employees</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- FORM -->
+    <div class="leave-container">
+        <h2>Apply for Leave</h2>
+
+        <form method="POST" action="/apply_leave">
+
+            <label>Start Date:</label>
+            <input type="date" name="start_date" required>
+
+            <label>End Date:</label>
+            <input type="date" name="end_date" required>
+
+            <label>Leave Type:</label>
+            <select name="leave_type">
+                <option>Sick Leave</option>
+                <option>Casual Leave</option>
+                <option>Emergency Leave</option>
+                <option>Maternity Leave</option>
+                <option>Annual Leave</option>
+            </select>
+
+            <label>Priority:</label>
+            <select name="priority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Urgent</option>
+            </select>
+
+            <!-- 🔥 FINAL NLP TEXTAREA -->
+            <label>Reason:</label>
+            <textarea 
+                name="reason" 
+                rows="4" 
+                placeholder="e.g. I am not feeling well / Family function / urgent work..."
+                required>
+            </textarea>
+
+            <label>
+                <input type="checkbox" name="half_day"> Half Day Leave
+            </label>
+
+            <button type="submit">Submit Leave</button>
+
+        </form>
+
+        <!-- 🔥 NLP RESULT DISPLAY -->
+        {% if category %}
+        <div class="result-box">
+            <h3>AI Analysis</h3>
+            <p><strong>Category:</strong> {{ category }}</p>
+            <p><strong>Confidence:</strong> {{ confidence }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}AI Decision{% endblock %}
+
+{% block content %}
+
+<h2>Smart AI Decision</h2>
+
+<div class="card" style="padding:20px; background:#f5f6fa; border-radius:10px;">
+
+    <!-- BASIC INFO -->
+    <p><strong>Employee:</strong> {{ employee }}</p>
+    <p><strong>Leave Dates:</strong> {{ leave.start_date }} to {{ leave.end_date }}</p>
+    <p><strong>Status:</strong> {{ leave.status }}</p>
+    <p><strong>Probability:</strong> {{ leave.probability }}</p>
+
+    <hr>
+
+    <!-- SYSTEM DECISION -->
+    <h3>System Reasons</h3>
+    <ul>
+    {% for r in reasons %}
+        <li>{{ r }}</li>
+    {% endfor %}
+    </ul>
+
+    <hr>
+
+    <!-- 🔥 NLP / GEN AI PART -->
+    <h3>AI Analysis (NLP)</h3>
+
+    <p><strong>Reason:</strong> {{ reason_text }}</p>
+    <p><strong>Category:</strong> 
+        <span style="color:blue; font-weight:bold;">
+            {{ category }}
+        </span>
+    </p>
+    <p><strong>Confidence:</strong> {{ confidence }}</p>
+
+</div>
+
+{% endblock %}
